@@ -1,0 +1,6 @@
+{
+  "name": "Dominion Child Secondary School",
+  "description": "Official secondary school website and secure Student Result Management System (SRMS) for Dominion Child Secondary School.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
