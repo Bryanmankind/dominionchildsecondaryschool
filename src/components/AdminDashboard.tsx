@@ -24,6 +24,7 @@ import {
   X,
 } from 'lucide-react';
 import { apiFetch } from '../lib/api.ts';
+import ChangePasswordModal from './ChangePasswordModal.tsx';
 import ResultSheet from './ResultSheet.tsx';
 import type { AnnouncementItem, AuthUser, GradingScaleRow, ReportSheetData } from '../types.ts';
 
@@ -87,7 +88,7 @@ export default function AdminDashboard({
     guardianPhone: '',
     guardianEmail: '',
     address: '',
-    password: 'Student@2026!',
+    password: '',
     classArmId: '',
     sessionId: '',
     termId: '',
@@ -104,7 +105,7 @@ export default function AdminDashboard({
     phone: '',
     department: 'Science & Technology',
     qualification: '',
-    password: 'Teacher@2026!',
+    password: '',
   });
   const [assignForm, setAssignForm] = useState({
     teacherId: '',
@@ -173,6 +174,8 @@ export default function AdminDashboard({
     message: string;
     onConfirm: () => Promise<void>;
   } | null>(null);
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
+  const [teacherReset, setTeacherReset] = useState<{ id: number; name: string; staffId: string; password: string } | null>(null);
 
   useEffect(() => {
     loadInitialAdminData();
@@ -316,12 +319,13 @@ export default function AdminDashboard({
             guardianPhone: stuForm.guardianPhone,
             guardianEmail: stuForm.guardianEmail,
             address: stuForm.address,
+            resetPassword: stuForm.password.trim() || undefined,
             classArmId: stuForm.classArmId ? Number(stuForm.classArmId) : undefined,
             sessionId: stuForm.sessionId ? Number(stuForm.sessionId) : undefined,
             termId: stuForm.termId ? Number(stuForm.termId) : undefined,
           }),
         });
-        setBanner({ type: 'ok', text: 'Student record updated.' });
+        setBanner({ type: 'ok', text: stuForm.password.trim() ? 'Student record and password updated.' : 'Student record updated.' });
       } else {
         await apiFetch('/api/admin/students', {
           method: 'POST',
@@ -336,6 +340,20 @@ export default function AdminDashboard({
       }
       setShowStudentForm(false);
       setEditingStudent(null);
+      setStuForm((f) => ({
+        ...f,
+        admissionNumber: '',
+        firstName: '',
+        lastName: '',
+        middleName: '',
+        dateOfBirth: '',
+        passportUrl: '',
+        guardianName: '',
+        guardianPhone: '',
+        guardianEmail: '',
+        address: '',
+        password: '',
+      }));
       loadStudents();
     } catch (err: any) {
       setBanner({ type: 'err', text: err.message || 'Failed to save student.' });
@@ -359,7 +377,7 @@ export default function AdminDashboard({
         phone: '',
         department: 'Science & Technology',
         qualification: '',
-        password: 'Teacher@2026!',
+        password: '',
       });
       loadTeachers();
     } catch (err: any) {
@@ -606,6 +624,13 @@ export default function AdminDashboard({
           </div>
           <button
             type="button"
+            onClick={() => setShowPasswordModal(true)}
+            className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-amber-100 border border-[#2C4F8D] rounded hover:bg-[#173568]"
+          >
+            <KeyRound className="w-3.5 h-3.5" /> Change Password
+          </button>
+          <button
+            type="button"
             onClick={onLogout}
             className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-white bg-[#173568] rounded hover:bg-[#1E4484]"
           >
@@ -629,11 +654,20 @@ export default function AdminDashboard({
               {navItems.find((i) => i.id === section)?.label}
             </h1>
           </div>
-          <div className="text-xs text-stone-600 hidden sm:block">
-            Active Term:{' '}
-            <strong className="text-[#0F2447]">
-              {overview?.currentSession?.name || '—'} · {overview?.currentTerm?.name || '—'}
-            </strong>
+          <div className="flex items-center gap-4">
+            <div className="text-xs text-stone-600 hidden sm:block">
+              Active Term:{' '}
+              <strong className="text-[#0F2447]">
+                {overview?.currentSession?.name || '—'} · {overview?.currentTerm?.name || '—'}
+              </strong>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowPasswordModal(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#0F2447] bg-[#F3EFE7] border border-stone-300 rounded-md hover:bg-stone-200"
+            >
+              <KeyRound className="w-3.5 h-3.5" /> Change Password
+            </button>
           </div>
         </header>
 
@@ -750,6 +784,20 @@ export default function AdminDashboard({
                   type="button"
                   onClick={() => {
                     setEditingStudent(null);
+                    setStuForm((f) => ({
+                      ...f,
+                      admissionNumber: '',
+                      firstName: '',
+                      lastName: '',
+                      middleName: '',
+                      dateOfBirth: '',
+                      passportUrl: '',
+                      guardianName: '',
+                      guardianPhone: '',
+                      guardianEmail: '',
+                      address: '',
+                      password: '',
+                    }));
                     setShowStudentForm(true);
                   }}
                   className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#0F2447] rounded-md hover:bg-[#173568]"
@@ -861,18 +909,20 @@ export default function AdminDashboard({
                         ))}
                       </select>
                     </div>
-                    {!editingStudent && (
-                      <div>
-                        <label className="block font-medium text-stone-700 mb-1">Initial Portal Password *</label>
-                        <input
-                          required
-                          minLength={6}
-                          value={stuForm.password}
-                          onChange={(e) => setStuForm({ ...stuForm, password: e.target.value })}
-                          className="w-full px-3 py-2 border border-stone-300 rounded font-mono"
-                        />
-                      </div>
-                    )}
+                    <div>
+                      <label className="block font-medium text-stone-700 mb-1">
+                        {editingStudent ? 'Reset Portal Password (Optional)' : 'Initial Portal Password *'}
+                      </label>
+                      <input
+                        required={!editingStudent}
+                        minLength={6}
+                        type="password"
+                        placeholder={editingStudent ? 'Leave blank to keep current password' : 'Set initial password (min 6 chars)'}
+                        value={stuForm.password}
+                        onChange={(e) => setStuForm({ ...stuForm, password: e.target.value })}
+                        className="w-full px-3 py-2 border border-stone-300 rounded font-mono"
+                      />
+                    </div>
                     <div className="sm:col-span-2">
                       <label className="block font-medium text-stone-700 mb-1">Passport Photograph (PNG/JPEG/WebP)</label>
                       <div className="flex items-center gap-3">
@@ -1021,7 +1071,7 @@ export default function AdminDashboard({
                     <input required type="email" placeholder="Official Email" value={tchForm.email} onChange={(e) => setTchForm({ ...tchForm, email: e.target.value })} className="px-3 py-2 border border-stone-300 rounded" />
                     <input required placeholder="Phone Number" value={tchForm.phone} onChange={(e) => setTchForm({ ...tchForm, phone: e.target.value })} className="px-3 py-2 border border-stone-300 rounded" />
                     <input placeholder="Qualifications" value={tchForm.qualification} onChange={(e) => setTchForm({ ...tchForm, qualification: e.target.value })} className="px-3 py-2 border border-stone-300 rounded" />
-                    <input required minLength={6} placeholder="Initial Password" value={tchForm.password} onChange={(e) => setTchForm({ ...tchForm, password: e.target.value })} className="px-3 py-2 border border-stone-300 rounded font-mono" />
+                    <input required minLength={6} type="password" placeholder="Set Teacher Password (min 6 chars)" value={tchForm.password} onChange={(e) => setTchForm({ ...tchForm, password: e.target.value })} className="px-3 py-2 border border-stone-300 rounded font-mono" />
                   </div>
                   <button type="submit" className="px-4 py-2 font-medium text-white bg-[#0F2447] rounded hover:bg-[#173568]">
                     Register Teacher
@@ -1115,6 +1165,65 @@ export default function AdminDashboard({
                         </tr>
                       );
                     })}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="bg-white border border-stone-200 rounded-lg overflow-x-auto">
+                <div className="px-5 py-3.5 border-b border-stone-200 font-display text-base font-bold text-[#0F2447]">
+                  Registered Teachers ({teachers.length})
+                </div>
+                <table className="w-full border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-stone-200 bg-stone-50 text-stone-600">
+                      <th className="text-left py-2.5 px-4">Staff ID</th>
+                      <th className="text-left py-2.5 px-4">Name</th>
+                      <th className="text-left py-2.5 px-4">Email</th>
+                      <th className="text-left py-2.5 px-4">Department</th>
+                      <th className="text-left py-2.5 px-4">Status</th>
+                      <th className="text-right py-2.5 px-4">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-stone-200">
+                    {teachers.map((t) => (
+                      <tr key={t.id}>
+                        <td className="py-2.5 px-4 font-mono">{t.staff_id}</td>
+                        <td className="py-2.5 px-4 font-medium">{t.last_name}, {t.first_name}</td>
+                        <td className="py-2.5 px-4 text-stone-600">{t.email}</td>
+                        <td className="py-2.5 px-4 text-stone-600">{t.department}</td>
+                        <td className="py-2.5 px-4">
+                          <span className={t.is_active ? 'text-[#14532D] font-medium' : 'text-red-700 font-medium'}>
+                            {t.is_active ? 'Active' : 'Inactive'}
+                          </span>
+                        </td>
+                        <td className="py-2.5 px-4 text-right space-x-3 whitespace-nowrap">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setTeacherReset({
+                                id: t.id,
+                                name: `${t.first_name} ${t.last_name}`,
+                                staffId: t.staff_id,
+                                password: '',
+                              })
+                            }
+                            className="text-[#0F2447] font-medium hover:underline"
+                          >
+                            Reset Password
+                          </button>
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              await apiFetch(`/api/admin/teachers/${t.id}/toggle`, { method: 'PATCH' });
+                              loadTeachers();
+                            }}
+                            className="text-stone-600 hover:text-red-700 font-medium"
+                          >
+                            {t.is_active ? 'Deactivate' : 'Activate'}
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
@@ -2019,6 +2128,56 @@ export default function AdminDashboard({
           </div>
         </div>
       )}
+
+      {teacherReset && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" onClick={() => setTeacherReset(null)}>
+          <form
+            onClick={(e) => e.stopPropagation()}
+            onSubmit={async (e) => {
+              e.preventDefault();
+              try {
+                await apiFetch(`/api/admin/teachers/${teacherReset.id}/reset-password`, {
+                  method: 'PATCH',
+                  body: JSON.stringify({ newPassword: teacherReset.password }),
+                });
+                setBanner({ type: 'ok', text: `Password reset for ${teacherReset.name} (${teacherReset.staffId}).` });
+                setTeacherReset(null);
+              } catch (err: any) {
+                setBanner({ type: 'err', text: err.message || 'Failed to reset teacher password.' });
+              }
+            }}
+            className="bg-white border border-stone-200 rounded-lg max-w-md w-full p-6 space-y-4 shadow-xl"
+          >
+            <h3 className="font-display text-lg font-bold text-[#0F2447]">
+              Reset Teacher Password — {teacherReset.name}
+            </h3>
+            <p className="text-xs text-stone-500 font-mono">Staff ID: {teacherReset.staffId}</p>
+            <input
+              required
+              minLength={6}
+              type="password"
+              placeholder="Enter new password (min 6 chars)"
+              value={teacherReset.password}
+              onChange={(e) => setTeacherReset({ ...teacherReset, password: e.target.value })}
+              className="w-full px-3 py-2 text-xs border border-stone-300 rounded font-mono"
+            />
+            <div className="flex justify-end gap-2">
+              <button type="button" onClick={() => setTeacherReset(null)} className="px-4 py-2 text-xs font-medium border border-stone-300 rounded">
+                Cancel
+              </button>
+              <button type="submit" className="px-4 py-2 text-xs font-medium text-white bg-[#0F2447] rounded">
+                Update Password
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      <ChangePasswordModal
+        open={showPasswordModal}
+        onClose={() => setShowPasswordModal(false)}
+        onSuccess={(msg) => setBanner({ type: 'ok', text: msg })}
+      />
     </div>
   );
 }

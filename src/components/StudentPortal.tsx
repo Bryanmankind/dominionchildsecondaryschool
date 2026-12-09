@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { KeyRound, LogOut, ShieldCheck, User } from 'lucide-react';
 import { apiFetch } from '../lib/api.ts';
+import ChangePasswordModal from './ChangePasswordModal.tsx';
 import ResultSheet from './ResultSheet.tsx';
 import type { AuthUser, ReportSheetData } from '../types.ts';
 
@@ -47,6 +48,7 @@ export default function StudentPortal({ user, schoolName, onLogout }: StudentPor
   const [error, setError] = useState('');
   const [report, setReport] = useState<ReportSheetData | null>(null);
   const [pinStatus, setPinStatus] = useState<{ usesCount: number; maxUses: number; expiresAt: string } | null>(null);
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
 
   useEffect(() => {
     apiFetch<StudentProfileResponse>('/api/student/profile')
@@ -102,13 +104,22 @@ export default function StudentPortal({ user, schoolName, onLogout }: StudentPor
           <p className="text-xs text-[#8C6229] font-medium">{schoolName} · Student Portal</p>
           <h1 className="font-display text-xl font-bold text-[#0F2447]">{user.fullName}</h1>
         </div>
-        <button
-          type="button"
-          onClick={onLogout}
-          className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-stone-700 border border-stone-300 rounded-md hover:bg-stone-50"
-        >
-          <LogOut className="w-3.5 h-3.5" /> Sign Out
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowPasswordModal(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#0F2447] border border-stone-300 rounded-md hover:bg-stone-50"
+          >
+            <KeyRound className="w-3.5 h-3.5" /> Change Password
+          </button>
+          <button
+            type="button"
+            onClick={onLogout}
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-stone-700 border border-stone-300 rounded-md hover:bg-stone-50"
+          >
+            <LogOut className="w-3.5 h-3.5" /> Sign Out
+          </button>
+        </div>
       </header>
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 space-y-6">
@@ -238,6 +249,11 @@ export default function StudentPortal({ user, schoolName, onLogout }: StudentPor
 
         {report && <ResultSheet report={report} pinStatus={pinStatus} />}
       </main>
+
+      <ChangePasswordModal
+        open={showPasswordModal}
+        onClose={() => setShowPasswordModal(false)}
+      />
     </div>
   );
 }

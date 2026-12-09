@@ -3,6 +3,7 @@ import {
   CheckCircle2,
   Download,
   FileSpreadsheet,
+  KeyRound,
   Lock,
   LogOut,
   Printer,
@@ -11,6 +12,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { apiFetch } from '../lib/api.ts';
+import ChangePasswordModal from './ChangePasswordModal.tsx';
 import type { AuthUser, GradingScaleRow } from '../types.ts';
 
 interface TeacherDashboardProps {
@@ -63,6 +65,7 @@ export default function TeacherDashboard({ user, schoolName, onLogout }: Teacher
   const [rosterLoading, setRosterLoading] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
   const [csvFeedback, setCsvFeedback] = useState<{ imported: number; errors: string[] } | null>(null);
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
 
   // Class Teacher remarks state
   const [ctStudents, setCtStudents] = useState<
@@ -366,6 +369,13 @@ export default function TeacherDashboard({ user, schoolName, onLogout }: Teacher
           </div>
           <button
             type="button"
+            onClick={() => setShowPasswordModal(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#0F2447] border border-stone-300 rounded-md hover:bg-stone-50"
+          >
+            <KeyRound className="w-3.5 h-3.5" /> Password
+          </button>
+          <button
+            type="button"
             onClick={onLogout}
             className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-stone-700 border border-stone-300 rounded-md hover:bg-stone-50"
           >
@@ -662,6 +672,12 @@ export default function TeacherDashboard({ user, schoolName, onLogout }: Teacher
           </section>
         )}
       </main>
+
+      <ChangePasswordModal
+        open={showPasswordModal}
+        onClose={() => setShowPasswordModal(false)}
+        onSuccess={(msg) => setFeedback({ type: 'ok', text: msg })}
+      />
     </div>
   );
 }

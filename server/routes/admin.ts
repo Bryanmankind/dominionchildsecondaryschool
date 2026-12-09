@@ -490,6 +490,23 @@ router.patch('/teachers/:id/toggle', (req: AuthRequest, res) => {
   res.json({ ok: true, isActive: nextActive === 1 });
 });
 
+router.patch('/teachers/:id/reset-password', (req: AuthRequest, res) => {
+  const teacherId = Number(req.params.id);
+  const { newPassword } = req.body as { newPassword?: string };
+  if (!newPassword || newPassword.length < 6) {
+    res.status(400).json({ error: 'New password must be at least 6 characters.' });
+    return;
+  }
+  const t = db.prepare('SELECT id, user_id, staff_id FROM teachers WHERE id = ?').get(teacherId) as { id: number; user_id: number; staff_id: string } | undefined;
+  if (!t) {
+    res.status(404).json({ error: 'Teacher not found.' });
+    return;
+  }
+  db.prepare("UPDATE users SET password_hash = ?, updated_at = datetime('now') WHERE id = ?").run(hashSecret(newPassword), t.user_id);
+  logAudit(actorFrom(req), 'TEACHER_PASSWORD_RESET', 'teacher', teacherId, { staffId: t.staff_id }, getClientIp(req));
+  res.json({ ok: true });
+});
+
 router.post('/assignments', (req: AuthRequest, res) => {
   const { teacherId, subjectId, classArmId, sessionId, isClassTeacher } = req.body as {
     teacherId?: number;
