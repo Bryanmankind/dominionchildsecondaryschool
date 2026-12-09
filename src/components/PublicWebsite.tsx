@@ -361,7 +361,7 @@ export default function PublicWebsite({
                       className="w-11 h-11 object-contain rounded border border-stone-200 bg-white p-0.5"
                     />
                     <p className="text-xs font-medium tracking-wide text-[#8C6229]">
-                      Est. {s.founded_year || '1998'} · {s.school_motto}
+                      {s.founded_year ? `Est. ${s.founded_year} · ` : ''}{s.school_motto}
                     </p>
                   </div>
 
@@ -395,7 +395,7 @@ export default function PublicWebsite({
                 <div className="lg:col-span-6">
                   <div className="h-full min-h-[300px] lg:min-h-[420px] rounded-lg overflow-hidden border border-stone-200 bg-[#F3EFE7]">
                     <img
-                      src={s.hero_image_url || '/src/assets/images/hero_campus_1796764923130.jpg'}
+                      src={s.hero_image_url || '/src/assets/images/ng_campus_courtyard_1796835733922.jpg'}
                       alt="Dominion Child Secondary School Campus Courtyard"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
@@ -433,7 +433,7 @@ export default function PublicWebsite({
                 <div className="lg:col-span-4">
                   <div className="aspect-[3/4] rounded-lg overflow-hidden border border-stone-200 bg-[#F3EFE7] max-w-sm mx-auto">
                     <img
-                      src={s.principal_photo_url || '/src/assets/images/principal_portrait_1796764923072.jpg'}
+                      src={s.principal_photo_url || '/src/assets/images/ng_principal_portrait_1796835749902.jpg'}
                       alt={s.principal_name}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
@@ -490,7 +490,7 @@ export default function PublicWebsite({
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <div className="bg-white border border-stone-200 rounded-lg p-6">
                     <p className="text-xs font-mono text-[#8C6229] mb-2">01 · Junior Secondary (JSS 1–3)</p>
-                    <h3 className="font-display text-xl font-semibold text-stone-900">Foundational Scholarship</h3>
+                    <h3 className="font-display text-xl font-semibold text-stone-900">Core Academic Mastery</h3>
                     <p className="mt-2.5 text-sm text-stone-600 leading-relaxed">
                       Broad-based instruction in Mathematics, English, Basic Science, Technology, Civic Education, and Digital Literacy culminating in BECE readiness.
                     </p>
@@ -636,7 +636,7 @@ export default function PublicWebsite({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
               <div className="rounded-lg overflow-hidden border border-stone-200">
                 <img
-                  src="/src/assets/images/science_lab_1796764923325.jpg"
+                  src="/src/assets/images/ng_science_lab_1796835734575.jpg"
                   alt="Science Laboratory"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover min-h-[260px]"
@@ -673,7 +673,7 @@ export default function PublicWebsite({
             <p className="text-xs font-medium text-[#8C6229] mb-2">Institutional Heritage</p>
             <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#0F2447]">Our History</h1>
             <p className="mt-3 text-base text-stone-700 max-w-2xl leading-relaxed">
-              From forty-two pioneer scholars in {s.founded_year || '1998'} to a leading West African secondary academy, every milestone reflects faithful stewardship.
+              From our pioneer scholars in Etche to a respected Nigerian secondary academy, every milestone reflects faithful stewardship.
             </p>
 
             <div className="mt-10 divide-y divide-stone-200 border-y border-stone-200 bg-white rounded-lg">
@@ -737,7 +737,7 @@ export default function PublicWebsite({
                 <div key={idx} className="bg-white border border-stone-200 rounded-lg p-6 flex gap-5 items-start">
                   {idx === 0 ? (
                     <img
-                      src={s.principal_photo_url || '/src/assets/images/principal_portrait_1796764923072.jpg'}
+                      src={s.principal_photo_url || '/src/assets/images/ng_principal_portrait_1796835749902.jpg'}
                       alt={m.name}
                       referrerPolicy="no-referrer"
                       className="w-20 h-24 object-cover rounded border border-stone-200 shrink-0"
@@ -1245,8 +1245,8 @@ export default function PublicWebsite({
                   schoolName={s.school_name}
                   address={s.school_address}
                   phone={s.school_phone}
-                  lat={Number(s.campus_lat) || 6.4281}
-                  lng={Number(s.campus_lng) || 3.4219}
+                  lat={Number(s.campus_lat) || 5.042}
+                  lng={Number(s.campus_lng) || 7.056}
                 />
               </div>
 

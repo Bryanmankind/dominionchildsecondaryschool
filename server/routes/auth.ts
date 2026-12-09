@@ -57,7 +57,7 @@ router.get('/status', (_req, res) => {
         label: 'Student Portal (Sample)',
         identifier: 'DCSS/2025/001',
         password: 'Student@2026!',
-        note: `Result PIN (2025/2026 Second Term): ${demoPins['DCSS/2025/001'] || 'Issued via Admin'}`,
+        note: `Result PIN (2026/2027 First Term): ${demoPins['DCSS/2025/001'] || 'Issued via Admin'}`,
       },
     ];
   }

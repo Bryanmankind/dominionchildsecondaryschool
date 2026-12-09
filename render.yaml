@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: dominion-child-srms
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: VITE_GOOGLE_MAPS_API_KEY
+        sync: false
+    # Optional: On a paid Render Starter+ plan, uncomment below to persist SQLite across redeploys:
+    # disk:
+    #   name: dominion-srms-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # And add envVar DATA_DIR=/var/data

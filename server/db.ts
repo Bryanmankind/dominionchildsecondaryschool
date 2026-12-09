@@ -4,7 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { hashSecret } from './security.ts';
 
-const dataDir = path.resolve(process.cwd(), 'data');
+const dataDir = process.env.DATA_DIR
+  ? path.resolve(process.env.DATA_DIR)
+  : path.resolve(process.cwd(), 'data');
 if (!fs.existsSync(dataDir)) {
   fs.mkdirSync(dataDir, { recursive: true });
 }
@@ -361,71 +363,69 @@ export function seedInitialData(): void {
       school_name: 'Dominion Child Secondary School',
       school_short_name: 'Dominion Child',
       school_motto: 'Discipline, Integrity, and Academic Distinction',
-      founded_year: '1998',
-      school_address: '14 Heritage Crescent, Victoria Island Annex, Lagos',
+      founded_year: '',
+      school_address: 'Okehi Road, Etche Local Government Area, Rivers State, Nigeria',
       school_phone: '+234 (0) 803 412 8890',
       school_email: 'admissions@dominionchild.edu.ng',
       portal_email: 'registrar@dominionchild.edu.ng',
       office_hours: 'Mon - Fri, 7:30 AM - 4:00 PM',
-      campus_lat: '6.4281',
-      campus_lng: '3.4219',
+      campus_lat: '5.0420',
+      campus_lng: '7.0560',
       hero_headline: 'Raising Principled Scholars for a Changing World',
-      hero_subtext: 'Founded in 1998, Dominion Child Secondary School pairs rigorous British-Nigerian secondary scholarship with character formation, modern science laboratories, and disciplined mentorship.',
-      hero_image_url: '/src/assets/images/hero_campus_1796764923130.jpg',
+      hero_subtext: 'Located in Etche, Rivers State, Nigeria, Dominion Child Secondary School pairs rigorous Nigerian-British secondary scholarship with character formation, modern science laboratories, and disciplined mentorship.',
+      hero_image_url: '/src/assets/images/ng_campus_courtyard_1796835733922.jpg',
       crest_image_url: '/src/assets/images/school_crest_1796764923129.jpg',
-      principal_name: 'Dr. (Mrs.) Folashade Adeyemi',
+      principal_name: 'Dr. (Mrs.) Ugonma Njoku',
       principal_credentials: 'Ph.D. Educational Leadership, M.Ed., B.Sc. (Hons)',
-      principal_photo_url: '/src/assets/images/principal_portrait_1796764923072.jpg',
-      principal_message: 'At Dominion Child Secondary School, every young person is known by name, challenged by high expectations, and guided with steadfast care. Our mandate extends beyond examination excellence—we cultivate curiosity, civic responsibility, and moral courage so our graduates thrive at leading universities and in public life.',
-      about_overview: 'Dominion Child Secondary School is an independent co-educational day and boarding secondary institution serving Junior Secondary (JSS 1–3) and Senior Secondary (SS 1–3) learners. Our six-hectare purpose-built campus houses twenty-four air-conditioned classrooms, dedicated Physics, Chemistry, and Biology laboratories, an ICT & Robotics studio, a 14,000-volume library commons, and regulation athletics facilities.',
+      principal_photo_url: '/src/assets/images/ng_principal_portrait_1796835749902.jpg',
+      principal_message: 'At Dominion Child Secondary School, Etche, every young person is known by name, challenged by high expectations, and guided with steadfast care. Our mandate extends beyond examination excellence—we cultivate curiosity, civic responsibility, and moral courage so our graduates thrive at leading Nigerian and global universities and in public life.',
+      about_overview: 'Dominion Child Secondary School is an independent co-educational secondary institution in Etche, Rivers State, Nigeria, serving Junior Secondary (JSS 1–3) and Senior Secondary (SS 1–3) learners. Our purpose-built campus houses air-conditioned classrooms, dedicated Physics, Chemistry, and Biology laboratories, an ICT & Robotics studio, a Heritage Library Commons, and regulation athletics grounds.',
       history_narrative: JSON.stringify([
-        { year: '1998', title: 'Founding Charter', description: 'Established with 42 pioneer students in JSS 1 under founding principal Chief E. O. Balogun with a mandate to deliver disciplined, holistic secondary education.' },
-        { year: '2005', title: 'Senior Secondary & WAEC/NECO Accreditation', description: 'Graduated our inaugural Senior Secondary set with 100% five-credit distinctions including Mathematics and English Language.' },
-        { year: '2014', title: 'Science Wing & Digital Commons', description: 'Commissioned the three-storey STEM laboratory wing, robotics workshop, and fiber-connected library commons.' },
-        { year: '2022', title: 'National STEM & Debate Honours', description: 'Winner of the National Secondary Schools Olympiad in Chemistry and West African Inter-School Parliamentary Debate Finals.' },
-        { year: '2026', title: 'Integrated Academic & Result Portal', description: 'Launched our unified digital Student Result Management System for transparent, verifiable terminal assessments.' },
+        { year: 'Founding', title: 'Founding Charter in Etche', description: 'Established in Etche Local Government Area, Rivers State, with a clear mandate to deliver disciplined, holistic Nigerian secondary education.' },
+        { year: 'Growth', title: 'Senior Secondary & WAEC/NECO Accreditation', description: 'Expanded into full Senior Secondary (SS 1–3) streams with WAEC and NECO accreditation and strong five-credit distinctions in Mathematics and English Language.' },
+        { year: 'Campus', title: 'Science Wing & Digital Commons', description: 'Commissioned dedicated Physics, Chemistry, and Biology laboratories alongside our ICT studio and Heritage Library Commons.' },
+        { year: 'Today', title: 'Integrated Academic & Result Portal', description: 'Launched our unified digital Student Result Management System for transparent, verifiable terminal assessments across the 2026/2027 academic session.' },
       ]),
-      vision_statement: 'To be a benchmark West African secondary academy renowned for producing intellectually fearless, ethically grounded, and globally competitive young leaders.',
-      mission_statement: 'To deliver rigorous, learner-centered instruction across the sciences, humanities, and creative arts within an orderly environment anchored in faith, accountability, and service.',
+      vision_statement: 'To be a benchmark Nigerian secondary academy in Rivers State renowned for producing intellectually fearless, ethically grounded, and globally competitive young leaders.',
+      mission_statement: 'To deliver rigorous, learner-centered instruction across the sciences, humanities, and creative arts within an orderly environment anchored in discipline, accountability, and service.',
       core_values: JSON.stringify([
         { title: 'Academic Rigor', detail: 'Daily mastery checks, structured laboratories, and diagnostic continuous assessment.' },
         { title: 'Moral Integrity', detail: 'Honesty in scholarship, personal responsibility, and mutual respect across houses.' },
-        { title: 'Servant Leadership', detail: 'Prefectorial stewardship, community outreach, and peer mentoring.' },
+        { title: 'Servant Leadership', detail: 'Prefectorial stewardship, community outreach in Etche, and peer mentoring.' },
         { title: 'Global Readiness', detail: 'Fluency in digital systems, quantitative reasoning, and clear persuasive writing.' },
       ]),
       management_team: JSON.stringify([
-        { name: 'Dr. (Mrs.) Folashade Adeyemi', role: 'Principal & Head of School', qualifications: 'Ph.D. Educational Administration', bio: '22 years in secondary school leadership, curriculum reform, and WAEC chief examining.' },
+        { name: 'Dr. (Mrs.) Ugonma Njoku', role: 'Principal & Head of School', qualifications: 'Ph.D. Educational Leadership, M.Ed., B.Sc. (Hons)', bio: '22 years in Nigerian secondary school leadership, curriculum supervision, and WAEC examining.' },
         { name: 'Mr. Chukwuemeka Nwosu', role: 'Vice Principal (Academics)', qualifications: 'M.Sc. Applied Mathematics, PGDE', bio: 'Oversees timetable architecture, departmental quality assurance, and examination standards.' },
-        { name: 'Mrs. Amina Ibrahim-Sule', role: 'Vice Principal (Administration & Pastoral)', qualifications: 'M.Ed. Guidance & Counselling', bio: 'Leads student welfare, boarding houses, co-curricular societies, and parent liaison.' },
-        { name: 'Mr. Oluwaseun Ogunleye', role: 'School Bursar & Finance Director', qualifications: 'ACA, B.Sc. Accounting', bio: 'Directs institutional stewardship, tuition bursaries, and infrastructure planning.' },
+        { name: 'Mrs. Amina Ibrahim-Sule', role: 'Vice Principal (Administration & Pastoral)', qualifications: 'M.Ed. Guidance & Counselling', bio: 'Leads student welfare, pastoral care, co-curricular societies, and parent liaison.' },
+        { name: 'Mr. Oluwaseun Ogunleye', role: 'School Bursar & Finance Director', qualifications: 'ACA, B.Sc. Accounting', bio: 'Directs institutional stewardship, tuition bursaries, and campus infrastructure planning.' },
       ]),
       departments_json: JSON.stringify([
         { name: 'Science & Technology', head: 'Mrs. Grace Eze', subjects: 'Physics, Chemistry, Biology, Agricultural Science, ICT & Robotics', summary: 'Hands-on experimental inquiry across three dedicated wet labs and a 40-workstation computing studio.' },
-        { name: 'Mathematics & Quantitative Reasoning', head: 'Mr. Chukwuemeka Nwosu', subjects: 'General Mathematics, Further Mathematics, Data Processing', summary: 'Structured problem solving preparing students for Olympiads, STEM degrees, and analytical careers.' },
-        { name: 'Humanities & Languages', head: 'Mrs. Adesuwa Omoregie', subjects: 'English Language, Literature-in-English, Government, History, French, Civic Education', summary: 'Rhetoric, close textual study, Model UN debate, and fluent multilingual communication.' },
+        { name: 'Mathematics & Quantitative Reasoning', head: 'Mr. Chukwuemeka Nwosu', subjects: 'General Mathematics, Further Mathematics, Data Processing', summary: 'Structured problem solving preparing students for WAEC, NECO, JAMB, and STEM degrees.' },
+        { name: 'Humanities & Languages', head: 'Mrs. Adesuwa Omoregie', subjects: 'English Language, Literature-in-English, Government, History, French, Civic Education', summary: 'Rhetoric, close textual study, Literary & Debating society, and fluent communication.' },
         { name: 'Business & Commercial Studies', head: 'Mr. Babatunde Ajayi', subjects: 'Economics, Financial Accounting, Commerce, Business Studies', summary: 'Applied financial literacy, enterprise simulations, and macroeconomic analysis.' },
-        { name: 'Creative Arts & Physical Education', head: 'Coach Victor Mensah', subjects: 'Fine & Applied Arts, Music, Physical & Health Education', summary: 'Choral ensemble, studio design, inter-house athletics, football, basketball, and swimming.' },
+        { name: 'Creative Arts & Physical Education', head: 'Coach Victor Mensah', subjects: 'Fine & Applied Arts, Music, Physical & Health Education', summary: 'Choral ensemble, studio design, inter-house athletics, football, basketball, and track.' },
       ]),
       admission_requirements: JSON.stringify([
-        'Completed Dominion Child Admission Application Form (online or at the Admissions Office).',
-        'Certified copy of candidate birth certificate or international passport.',
+        'Completed Dominion Child Admission Application Form (online or at the Admissions Office, Etche).',
+        'Certified copy of candidate birth certificate.',
         'Last two years of official school academic transcripts / report cards.',
         'Two recent colour passport photographs.',
         'Successful performance in the Dominion Child Entrance Assessment (Mathematics, English, and Verbal/Quantitative Reasoning) and family interview.',
       ]),
       school_calendar: JSON.stringify([
-        { date: 'Sept 8, 2025', event: 'First Term Resumption & Boarding Check-in', category: 'Term Dates' },
-        { date: 'Oct 23–24, 2025', event: 'Mid-Term Open Day & Parent-Teacher Conferences', category: 'Academic' },
-        { date: 'Dec 1–10, 2025', event: 'First Term Terminal Examinations', category: 'Examinations' },
-        { date: 'Jan 12, 2026', event: 'Second Term Resumption', category: 'Term Dates' },
-        { date: 'Feb 20, 2026', event: 'Annual Inter-House Athletics Championships', category: 'Co-Curricular' },
-        { date: 'Apr 27, 2026', event: 'Third Term Resumption & Entrance Exam Window', category: 'Admissions' },
+        { date: 'Sept 14, 2026', event: 'First Term 2026/2027 Resumption & Orientation', category: 'Term Dates' },
+        { date: 'Oct 22–23, 2026', event: 'Mid-Term Open Day & Parent-Teacher Conferences', category: 'Academic' },
+        { date: 'Dec 1–10, 2026', event: 'First Term Terminal Examinations', category: 'Examinations' },
+        { date: 'Jan 11, 2027', event: 'Second Term Resumption', category: 'Term Dates' },
+        { date: 'Apr 26, 2027', event: 'Third Term Resumption & Entrance Exam Window', category: 'Admissions' },
       ]),
       gallery_items: JSON.stringify([
-        { title: 'Main Academic Courtyard', category: 'Campus', imageUrl: '/src/assets/images/hero_campus_1796764923130.jpg', caption: 'Central brick and glass quadrangle at morning assembly.' },
-        { title: 'Senior Chemistry & Microscopy Lab', category: 'Laboratories', imageUrl: '/src/assets/images/science_lab_1796764923325.jpg', caption: 'SS 2 students conducting titration and optical microscopy practicals.' },
-        { title: 'Heritage Library & Study Commons', category: 'Library', imageUrl: '/src/assets/images/library_study_1796764922387.jpg', caption: '14,000-volume reference library and quiet senior study alcoves.' },
-        { title: 'Championship Athletics Oval', category: 'Sports', imageUrl: '/src/assets/images/sports_grounds_1796764923086.jpg', caption: 'Eight-lane tartan track and regulation football pitch.' },
+        { title: 'Main Academic Courtyard', category: 'Campus', imageUrl: '/src/assets/images/ng_campus_courtyard_1796835733922.jpg', caption: 'Central academic quadrangle and classroom blocks in Etche, Rivers State.' },
+        { title: 'Senior Chemistry & Microscopy Lab', category: 'Laboratories', imageUrl: '/src/assets/images/ng_science_lab_1796835734575.jpg', caption: 'SS 2 students conducting titration and optical microscopy practicals.' },
+        { title: 'Heritage Library & Study Commons', category: 'Library', imageUrl: '/src/assets/images/ng_library_commons_1796835735512.jpg', caption: 'Quiet senior and junior reading tables and curated reference collection.' },
+        { title: 'Championship Athletics Oval', category: 'Sports', imageUrl: '/src/assets/images/ng_sports_oval_1796835735275.jpg', caption: 'Inter-house track and field oval and natural grass football pitch.' },
       ]),
       show_class_position: 'true',
       passing_threshold: '50',
@@ -470,17 +470,17 @@ export function seedInitialData(): void {
 
   const sessCount = (db.prepare('SELECT COUNT(*) as c FROM academic_sessions').get() as { c: number }).c;
   if (sessCount === 0) {
-    const sess1 = db.prepare('INSERT INTO academic_sessions (name, is_current) VALUES (?, ?)').run('2025/2026', 1).lastInsertRowid;
-    const sess2 = db.prepare('INSERT INTO academic_sessions (name, is_current) VALUES (?, ?)').run('2024/2025', 0).lastInsertRowid;
+    const sess1 = db.prepare('INSERT INTO academic_sessions (name, is_current) VALUES (?, ?)').run('2026/2027', 1).lastInsertRowid;
+    const sess2 = db.prepare('INSERT INTO academic_sessions (name, is_current) VALUES (?, ?)').run('2025/2026', 0).lastInsertRowid;
 
     const insTerm = db.prepare('INSERT INTO terms (session_id, name, term_order, is_current, resumption_date, next_term_begins) VALUES (?, ?, ?, ?, ?, ?)');
-    insTerm.run(sess1, 'First Term', 1, 0, '2025-09-08', '2026-01-12');
-    insTerm.run(sess1, 'Second Term', 2, 1, '2026-01-12', '2026-04-27');
-    insTerm.run(sess1, 'Third Term', 3, 0, '2026-04-27', '2026-09-07');
+    insTerm.run(sess1, 'First Term', 1, 1, '2026-09-14', '2027-01-11');
+    insTerm.run(sess1, 'Second Term', 2, 0, '2027-01-11', '2027-04-26');
+    insTerm.run(sess1, 'Third Term', 3, 0, '2027-04-26', '2027-09-13');
 
-    insTerm.run(sess2, 'First Term', 1, 0, '2024-09-09', '2025-01-13');
-    insTerm.run(sess2, 'Second Term', 2, 0, '2025-01-13', '2025-04-28');
-    insTerm.run(sess2, 'Third Term', 3, 0, '2025-04-28', '2025-09-08');
+    insTerm.run(sess2, 'First Term', 1, 0, '2025-09-08', '2026-01-12');
+    insTerm.run(sess2, 'Second Term', 2, 0, '2026-01-12', '2026-04-27');
+    insTerm.run(sess2, 'Third Term', 3, 0, '2026-04-27', '2026-09-14');
   }
 
   // Seed announcements if empty
@@ -491,31 +491,22 @@ export function seedInitialData(): void {
       VALUES (?, ?, ?, ?, ?, ?, 1, ?)
     `);
     insAnn.run(
-      'Second Term 2025/2026 Results Published on Student Portal',
+      'First Term 2026/2027 Results Published on Student Portal',
       'Academic',
-      'Parents and students may now retrieve verified Second Term 2025/2026 report sheets using their admission number and Bursary PIN.',
-      'Following academic board moderation, all approved Second Term 2025/2026 examination results are live on the Dominion Child Student Portal. Students should obtain their official result-checking PIN slip from the Bursary or Class Registrar and verify their term report online.',
-      '/src/assets/images/library_study_1796764922387.jpg',
-      '2026-04-03',
+      'Parents and students may now retrieve verified First Term 2026/2027 report sheets using their admission number and Bursary PIN.',
+      'Following academic board moderation, all approved First Term 2026/2027 examination results are live on the Dominion Child Student Portal. Students should obtain their official result-checking PIN slip from the Bursary or Class Registrar in Etche and verify their term report online.',
+      '/src/assets/images/ng_library_commons_1796835735512.jpg',
+      '2026-12-08',
       1
     );
     insAnn.run(
       '2026/2027 Entrance Examination & Scholarship Screening Open',
       'Admissions',
-      'Applications are open for JSS 1, JSS 2, and SS 1 transfer candidates for the September 2026 academic session.',
-      'Prospective families are invited to complete the online Admissions Application before May 15, 2026. Academic merit scholarships covering up to 50% of tuition are awarded to top scorers in Mathematics and English.',
-      '/src/assets/images/hero_campus_1796764923130.jpg',
-      '2026-05-15',
+      'Applications are open for JSS 1, JSS 2, and SS 1 transfer candidates at our Etche, Rivers State campus.',
+      'Prospective families in Etche and across Rivers State are invited to complete the online Admissions Application. Academic merit scholarships are awarded to top scorers in Mathematics and English.',
+      '/src/assets/images/ng_campus_courtyard_1796835733922.jpg',
+      '2026-09-01',
       1
-    );
-    insAnn.run(
-      'Dominion Child Wins Regional STEM Laboratory Olympiad',
-      'Achievements',
-      'Our SS 2 Chemistry and Robotics team placed first across 28 participating secondary schools.',
-      'Led by Mrs. Grace Eze and team captain Chinedu Okafor, Dominion Child scholars swept the analytical titration and autonomous microcontroller challenges at the Regional STEM Invitational.',
-      '/src/assets/images/science_lab_1796764923325.jpg',
-      '2026-03-18',
-      0
     );
   }
 
@@ -537,7 +528,7 @@ export function seedInitialData(): void {
         'superadmin@dominionchild.edu.ng',
         'superadmin',
         hashSecret('Admin@2026!'),
-        'Dr. Folashade Adeyemi',
+        'Dr. (Mrs.) Ugonma Njoku',
         roleMap.get('super_admin')!
       ).lastInsertRowid
     );
@@ -597,8 +588,8 @@ export function seedInitialData(): void {
     `).get() as { id: number };
 
     const currentSession = db.prepare('SELECT id FROM academic_sessions WHERE is_current = 1').get() as { id: number };
-    const secondTerm = db.prepare("SELECT id FROM terms WHERE session_id = ? AND name = 'Second Term'").get(currentSession.id) as { id: number };
     const firstTerm = db.prepare("SELECT id FROM terms WHERE session_id = ? AND name = 'First Term'").get(currentSession.id) as { id: number };
+    const secondTerm = db.prepare("SELECT id FROM terms WHERE session_id = ? AND name = 'Second Term'").get(currentSession.id) as { id: number };
 
     const subjectsMap = new Map<string, number>();
     for (const s of db.prepare('SELECT id, code FROM subjects').all() as Array<{ id: number; code: string }>) {
@@ -629,24 +620,24 @@ export function seedInitialData(): void {
       insUser.run('chinedu.okafor@student.dominionchild.edu.ng', 'DCSS/2025/001', hashSecret('Student@2026!'), 'Chinedu Emmanuel Okafor', roleMap.get('student')!).lastInsertRowid
     );
     const stu1Id = Number(
-      insStudent.run(stu1UserId, 'DCSS/2025/001', 'Chinedu', 'Okafor', 'Emmanuel', 'Male', '2010-04-12', 'Engr. Kenneth Okafor', '+2348023001122', 'k.okafor@example.com', '22 Admiralty Way, Lekki Phase 1').lastInsertRowid
+      insStudent.run(stu1UserId, 'DCSS/2025/001', 'Chinedu', 'Okafor', 'Emmanuel', 'Male', '2010-04-12', 'Engr. Kenneth Okafor', '+2348023001122', 'k.okafor@example.com', '12 Okehi Road, Etche, Rivers State').lastInsertRowid
     );
 
     const stu2UserId = Number(
       insUser.run('zainab.bello@student.dominionchild.edu.ng', 'DCSS/2025/002', hashSecret('Student@2026!'), 'Zainab Hauwa Bello', roleMap.get('student')!).lastInsertRowid
     );
     const stu2Id = Number(
-      insStudent.run(stu2UserId, 'DCSS/2025/002', 'Zainab', 'Bello', 'Hauwa', 'Female', '2010-08-23', 'Dr. Musa Bello', '+2348091112233', 'm.bello@example.com', '8 Bourdillon Road, Ikoyi').lastInsertRowid
+      insStudent.run(stu2UserId, 'DCSS/2025/002', 'Zainab', 'Bello', 'Hauwa', 'Female', '2010-08-23', 'Dr. Musa Bello', '+2348091112233', 'm.bello@example.com', '8 Chokocho Road, Etche, Rivers State').lastInsertRowid
     );
 
     const stu3UserId = Number(
       insUser.run('tolu.adekunle@student.dominionchild.edu.ng', 'DCSS/2025/003', hashSecret('Student@2026!'), 'Toluwanimi Grace Adekunle', roleMap.get('student')!).lastInsertRowid
     );
     const stu3Id = Number(
-      insStudent.run(stu3UserId, 'DCSS/2025/003', 'Toluwanimi', 'Adekunle', 'Grace', 'Female', '2011-01-19', 'Mrs. Funke Adekunle', '+2348054445566', 'f.adekunle@example.com', '15 Isaac John Street, Ikeja GRA').lastInsertRowid
+      insStudent.run(stu3UserId, 'DCSS/2025/003', 'Toluwanimi', 'Adekunle', 'Grace', 'Female', '2011-01-19', 'Mrs. Funke Adekunle', '+2348054445566', 'f.adekunle@example.com', '15 Ulakwo Avenue, Etche, Rivers State').lastInsertRowid
     );
 
-    // Enroll all 3 in SS 2 Gold (Term 1 & Term 2)
+    // Enroll all 3 in SS 2 Gold (First Term & Second Term 2026/2027)
     const insEnroll = db.prepare(`
       INSERT INTO student_enrollments (student_id, class_arm_id, session_id, term_id, attendance_present, attendance_total, promotion_status)
       VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -657,7 +648,7 @@ export function seedInitialData(): void {
       insEnroll.run(stu3Id, ss2Gold.id, currentSession.id, termId, 55, 60, '');
     }
 
-    // Seed published results for Second Term 2025/2026 so Student Portal & Admin Reports work immediately
+    // Seed published results for First Term 2026/2027 so Student Portal & Admin Reports work immediately
     const insRes = db.prepare(`
       INSERT INTO results (student_id, subject_id, class_arm_id, session_id, term_id, teacher_id, ca_score, exam_score, total_score, grade, remark, status, submitted_at, approved_by, approved_at, published_at)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), ?, datetime('now'), datetime('now'))
@@ -705,7 +696,7 @@ export function seedInitialData(): void {
         subjectsMap.get(row.code)!,
         ss2Gold.id,
         currentSession.id,
-        secondTerm.id,
+        firstTerm.id,
         row.tId,
         row.ca,
         row.exam,
@@ -717,7 +708,7 @@ export function seedInitialData(): void {
       );
     }
 
-    // Seed Result Comments for Second Term
+    // Seed Result Comments for First Term 2026/2027
     const insComment = db.prepare(`
       INSERT INTO result_comments (student_id, session_id, term_id, class_teacher_comment, principal_comment, attendance_present, attendance_total, promotion_status, updated_by)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -725,23 +716,23 @@ export function seedInitialData(): void {
     insComment.run(
       stu1Id,
       currentSession.id,
-      secondTerm.id,
+      firstTerm.id,
       'Chinedu is an attentive, analytically gifted scholar who excels in laboratory inquiry and class leadership.',
-      'An outstanding term result. Keep up this disciplined academic momentum.',
+      'An outstanding First Term result. Keep up this disciplined academic momentum.',
       58,
       60,
-      'In Progress (Mid-Session)',
+      'In Progress (First Term)',
       superAdminId
     );
     insComment.run(
       stu2Id,
       currentSession.id,
-      secondTerm.id,
+      firstTerm.id,
       'Zainab demonstrates strong articulation across humanities and steady progress in quantitative sciences.',
-      'Commendable performance. Maintain focus on Physics problem sets.',
+      'Commendable First Term performance. Maintain focus on Physics problem sets.',
       56,
       60,
-      'In Progress (Mid-Session)',
+      'In Progress (First Term)',
       superAdminId
     );
 
@@ -753,8 +744,8 @@ export function seedInitialData(): void {
     `);
     const demoPin1 = 'DOM25001A9';
     const demoPin2 = 'DOM25002B7';
-    insPin.run(hashSecret(demoPin1), demoPin1.slice(0, 4), stu1Id, currentSession.id, secondTerm.id, 10, expiresAt, schoolAdminId);
-    insPin.run(hashSecret(demoPin2), demoPin2.slice(0, 4), stu2Id, currentSession.id, secondTerm.id, 10, expiresAt, schoolAdminId);
+    insPin.run(hashSecret(demoPin1), demoPin1.slice(0, 4), stu1Id, currentSession.id, firstTerm.id, 10, expiresAt, schoolAdminId);
+    insPin.run(hashSecret(demoPin2), demoPin2.slice(0, 4), stu2Id, currentSession.id, firstTerm.id, 10, expiresAt, schoolAdminId);
 
     // Store dev-only sample reference hint so evaluators can test the student portal cleanly
     db.prepare('INSERT OR REPLACE INTO school_settings (key, value) VALUES (?, ?)').run(
@@ -773,5 +764,123 @@ export function seedInitialData(): void {
       { message: 'Seeded development sample accounts and academic records' },
       '127.0.0.1'
     );
+  }
+
+  // One-time idempotent migration for pre-existing local SQLite databases
+  const migrated = db.prepare("SELECT value FROM internal_secrets WHERE key = 'migration_etche_2026_v1'").get();
+  if (!migrated) {
+    db.exec('BEGIN');
+    try {
+      const upSetting = db.prepare('INSERT OR REPLACE INTO school_settings (key, value) VALUES (?, ?)');
+      const settingsUpdates: Record<string, string> = {
+        founded_year: '',
+        school_address: 'Okehi Road, Etche Local Government Area, Rivers State, Nigeria',
+        campus_lat: '5.0420',
+        campus_lng: '7.0560',
+        hero_subtext: 'Located in Etche, Rivers State, Nigeria, Dominion Child Secondary School pairs rigorous Nigerian-British secondary scholarship with character formation, modern science laboratories, and disciplined mentorship.',
+        hero_image_url: '/src/assets/images/ng_campus_courtyard_1796835733922.jpg',
+        principal_name: 'Dr. (Mrs.) Ugonma Njoku',
+        principal_credentials: 'Ph.D. Educational Leadership, M.Ed., B.Sc. (Hons)',
+        principal_photo_url: '/src/assets/images/ng_principal_portrait_1796835749902.jpg',
+        principal_message: 'At Dominion Child Secondary School, Etche, every young person is known by name, challenged by high expectations, and guided with steadfast care. Our mandate extends beyond examination excellence—we cultivate curiosity, civic responsibility, and moral courage so our graduates thrive at leading Nigerian and global universities and in public life.',
+        about_overview: 'Dominion Child Secondary School is an independent co-educational secondary institution in Etche, Rivers State, Nigeria, serving Junior Secondary (JSS 1–3) and Senior Secondary (SS 1–3) learners. Our purpose-built campus houses air-conditioned classrooms, dedicated Physics, Chemistry, and Biology laboratories, an ICT & Robotics studio, a Heritage Library Commons, and regulation athletics grounds.',
+        history_narrative: JSON.stringify([
+          { year: 'Founding', title: 'Founding Charter in Etche', description: 'Established in Etche Local Government Area, Rivers State, with a clear mandate to deliver disciplined, holistic Nigerian secondary education.' },
+          { year: 'Growth', title: 'Senior Secondary & WAEC/NECO Accreditation', description: 'Expanded into full Senior Secondary (SS 1–3) streams with WAEC and NECO accreditation and strong five-credit distinctions in Mathematics and English Language.' },
+          { year: 'Campus', title: 'Science Wing & Digital Commons', description: 'Commissioned dedicated Physics, Chemistry, and Biology laboratories alongside our ICT studio and Heritage Library Commons.' },
+          { year: 'Today', title: 'Integrated Academic & Result Portal', description: 'Launched our unified digital Student Result Management System for transparent, verifiable terminal assessments across the 2026/2027 academic session.' },
+        ]),
+        vision_statement: 'To be a benchmark Nigerian secondary academy in Rivers State renowned for producing intellectually fearless, ethically grounded, and globally competitive young leaders.',
+        mission_statement: 'To deliver rigorous, learner-centered instruction across the sciences, humanities, and creative arts within an orderly environment anchored in discipline, accountability, and service.',
+        management_team: JSON.stringify([
+          { name: 'Dr. (Mrs.) Ugonma Njoku', role: 'Principal & Head of School', qualifications: 'Ph.D. Educational Leadership, M.Ed., B.Sc. (Hons)', bio: '22 years in Nigerian secondary school leadership, curriculum supervision, and WAEC examining.' },
+          { name: 'Mr. Chukwuemeka Nwosu', role: 'Vice Principal (Academics)', qualifications: 'M.Sc. Applied Mathematics, PGDE', bio: 'Oversees timetable architecture, departmental quality assurance, and examination standards.' },
+          { name: 'Mrs. Amina Ibrahim-Sule', role: 'Vice Principal (Administration & Pastoral)', qualifications: 'M.Ed. Guidance & Counselling', bio: 'Leads student welfare, pastoral care, co-curricular societies, and parent liaison.' },
+          { name: 'Mr. Oluwaseun Ogunleye', role: 'School Bursar & Finance Director', qualifications: 'ACA, B.Sc. Accounting', bio: 'Directs institutional stewardship, tuition bursaries, and campus infrastructure planning.' },
+        ]),
+        school_calendar: JSON.stringify([
+          { date: 'Sept 14, 2026', event: 'First Term 2026/2027 Resumption & Orientation', category: 'Term Dates' },
+          { date: 'Oct 22–23, 2026', event: 'Mid-Term Open Day & Parent-Teacher Conferences', category: 'Academic' },
+          { date: 'Dec 1–10, 2026', event: 'First Term Terminal Examinations', category: 'Examinations' },
+          { date: 'Jan 11, 2027', event: 'Second Term Resumption', category: 'Term Dates' },
+          { date: 'Apr 26, 2027', event: 'Third Term Resumption & Entrance Exam Window', category: 'Admissions' },
+        ]),
+        gallery_items: JSON.stringify([
+          { title: 'Main Academic Courtyard', category: 'Campus', imageUrl: '/src/assets/images/ng_campus_courtyard_1796835733922.jpg', caption: 'Central academic quadrangle and classroom blocks in Etche, Rivers State.' },
+          { title: 'Senior Chemistry & Microscopy Lab', category: 'Laboratories', imageUrl: '/src/assets/images/ng_science_lab_1796835734575.jpg', caption: 'SS 2 students conducting titration and optical microscopy practicals.' },
+          { title: 'Heritage Library & Study Commons', category: 'Library', imageUrl: '/src/assets/images/ng_library_commons_1796835735512.jpg', caption: 'Quiet senior and junior reading tables and curated reference collection.' },
+          { title: 'Championship Athletics Oval', category: 'Sports', imageUrl: '/src/assets/images/ng_sports_oval_1796835735275.jpg', caption: 'Inter-house track and field oval and natural grass football pitch.' },
+        ]),
+      };
+      for (const [k, v] of Object.entries(settingsUpdates)) {
+        upSetting.run(k, v);
+      }
+
+      db.prepare("UPDATE users SET full_name = 'Dr. (Mrs.) Ugonma Njoku' WHERE username = 'superadmin' AND is_demo = 1").run();
+
+      // Remove STEM Olympiad announcement & update 2025/2026 Second Term announcement to 2026/2027 First Term
+      db.prepare("DELETE FROM announcements WHERE title = 'Dominion Child Wins Regional STEM Laboratory Olympiad'").run();
+      db.prepare(`
+        UPDATE announcements
+        SET title = 'First Term 2026/2027 Results Published on Student Portal',
+            summary = 'Parents and students may now retrieve verified First Term 2026/2027 report sheets using their admission number and Bursary PIN.',
+            content = 'Following academic board moderation, all approved First Term 2026/2027 examination results are live on the Dominion Child Student Portal. Students should obtain their official result-checking PIN slip from the Bursary or Class Registrar in Etche and verify their term report online.',
+            image_url = '/src/assets/images/ng_library_commons_1796835735512.jpg',
+            event_date = '2026-12-08'
+        WHERE title = 'Second Term 2025/2026 Results Published on Student Portal'
+      `).run();
+      db.prepare(`
+        UPDATE announcements
+        SET image_url = '/src/assets/images/ng_campus_courtyard_1796835733922.jpg',
+            summary = 'Applications are open for JSS 1, JSS 2, and SS 1 transfer candidates at our Etche, Rivers State campus.',
+            content = 'Prospective families in Etche and across Rivers State are invited to complete the online Admissions Application. Academic merit scholarships are awarded to top scorers in Mathematics and English.'
+        WHERE title = '2026/2027 Entrance Examination & Scholarship Screening Open'
+      `).run();
+
+      // Ensure 2026/2027 session and its First Term are active
+      let sess2627 = db.prepare("SELECT id FROM academic_sessions WHERE name = '2026/2027'").get() as { id: number } | undefined;
+      if (!sess2627) {
+        const sRes = db.prepare('INSERT INTO academic_sessions (name, is_current) VALUES (?, 1)').run('2026/2027');
+        sess2627 = { id: Number(sRes.lastInsertRowid) };
+        const insTerm = db.prepare('INSERT INTO terms (session_id, name, term_order, is_current, resumption_date, next_term_begins) VALUES (?, ?, ?, ?, ?, ?)');
+        insTerm.run(sess2627.id, 'First Term', 1, 1, '2026-09-14', '2027-01-11');
+        insTerm.run(sess2627.id, 'Second Term', 2, 0, '2027-01-11', '2027-04-26');
+        insTerm.run(sess2627.id, 'Third Term', 3, 0, '2027-04-26', '2027-09-13');
+      }
+      const firstTerm2627 = db.prepare("SELECT id FROM terms WHERE session_id = ? AND name = 'First Term'").get(sess2627.id) as { id: number } | undefined;
+
+      db.prepare('UPDATE academic_sessions SET is_current = 0').run();
+      db.prepare('UPDATE academic_sessions SET is_current = 1 WHERE id = ?').run(sess2627.id);
+      if (firstTerm2627) {
+        db.prepare('UPDATE terms SET is_current = 0').run();
+        db.prepare('UPDATE terms SET is_current = 1 WHERE id = ?').run(firstTerm2627.id);
+
+        // Migrate any existing dev sample data from 2025/2026 Second Term to 2026/2027 First Term
+        const sess2526 = db.prepare("SELECT id FROM academic_sessions WHERE name = '2025/2026'").get() as { id: number } | undefined;
+        if (sess2526) {
+          const secondTerm2526 = db.prepare("SELECT id FROM terms WHERE session_id = ? AND name = 'Second Term'").get(sess2526.id) as { id: number } | undefined;
+          const firstTerm2526 = db.prepare("SELECT id FROM terms WHERE session_id = ? AND name = 'First Term'").get(sess2526.id) as { id: number } | undefined;
+          if (secondTerm2526) {
+            db.prepare('UPDATE OR IGNORE student_enrollments SET session_id = ?, term_id = ? WHERE session_id = ? AND term_id = ? AND student_id IN (SELECT id FROM students WHERE is_demo = 1)').run(sess2627.id, firstTerm2627.id, sess2526.id, secondTerm2526.id);
+            db.prepare('UPDATE OR IGNORE results SET session_id = ?, term_id = ? WHERE session_id = ? AND term_id = ? AND student_id IN (SELECT id FROM students WHERE is_demo = 1)').run(sess2627.id, firstTerm2627.id, sess2526.id, secondTerm2526.id);
+            db.prepare('UPDATE OR IGNORE result_comments SET session_id = ?, term_id = ? WHERE session_id = ? AND term_id = ? AND student_id IN (SELECT id FROM students WHERE is_demo = 1)').run(sess2627.id, firstTerm2627.id, sess2526.id, secondTerm2526.id);
+            db.prepare('UPDATE result_checking_pins SET session_id = ?, term_id = ? WHERE session_id = ? AND term_id = ? AND student_id IN (SELECT id FROM students WHERE is_demo = 1)').run(sess2627.id, firstTerm2627.id, sess2526.id, secondTerm2526.id);
+          }
+          if (firstTerm2526) {
+            const secondTerm2627 = db.prepare("SELECT id FROM terms WHERE session_id = ? AND name = 'Second Term'").get(sess2627.id) as { id: number } | undefined;
+            if (secondTerm2627) {
+              db.prepare('UPDATE OR IGNORE student_enrollments SET session_id = ?, term_id = ? WHERE session_id = ? AND term_id = ? AND student_id IN (SELECT id FROM students WHERE is_demo = 1)').run(sess2627.id, secondTerm2627.id, sess2526.id, firstTerm2526.id);
+            }
+          }
+          db.prepare('UPDATE OR IGNORE teacher_subject_assignments SET session_id = ? WHERE session_id = ? AND teacher_id IN (SELECT id FROM teachers WHERE is_demo = 1)').run(sess2627.id, sess2526.id);
+        }
+      }
+
+      db.prepare("INSERT OR REPLACE INTO internal_secrets (key, value) VALUES ('migration_etche_2026_v1', 'done')").run();
+      db.exec('COMMIT');
+    } catch (err) {
+      db.exec('ROLLBACK');
+      console.error('Migration etche_2026_v1 failed:', err);
+    }
   }
 }
